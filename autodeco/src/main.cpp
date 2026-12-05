@@ -26,16 +26,16 @@ class $modify(AutoDecoEditorUI, EditorUI) {
         auto btn = CCMenuItemSpriteExtra::create(node, nullptr, this, menu_selector(AutoDecoEditorUI::onAutoDeco));
         btn->setID("auto-deco-button"_spr);
 
-        if (auto menu = this->getChildByID("undo-menu")) {
-            menu->addChild(btn);
-            menu->updateLayout();
+        if (auto undoMenu = this->getChildByID("undo-menu")) {
+            undoMenu->addChild(btn);
+            undoMenu->updateLayout();
         } else {
-            auto menu = CCMenu::create();
-            menu->setPosition({0.f, 0.f});
+            auto floatMenu = CCMenu::create();
+            floatMenu->setPosition({0.f, 0.f});
             auto ws = CCDirector::get()->getWinSize();
             btn->setPosition({34.f, ws.height * .62f});
-            menu->addChild(btn);
-            this->addChild(menu, 50);
+            floatMenu->addChild(btn);
+            this->addChild(floatMenu, 50);
         }
         return true;
     }
