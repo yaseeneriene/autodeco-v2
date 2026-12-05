@@ -1,0 +1,56 @@
+{
+	"geode": "v5.11.2",
+	"gd": {
+		"win": "2.2081",
+		"android": "2.2081",
+		"mac": "2.2081",
+		"ios": "2.2081"
+	},
+	"version": "v1.1.1",
+	"id": "autodeco.autodecorator",
+	"name": "Auto Decorator",
+	"developer": "AutoDeco",
+	"description": "One-key auto decoration for the editor. Select blocks, press K, pick one of 7 hand-tuned styles.",
+	"repository": "https://github.com/YOUR_NAME/auto-decorator",
+	"tags": ["editor", "utility", "enhancement"],
+	"settings": {
+		"shape-id": {
+			"type": "int",
+			"name": "Decoration shape object ID",
+			"description": "The soft glow shape used for bloom, embers, light tubes and sparks (default 1764, the dot). Every placed object also gets the No Touch flag, so nothing here can ever affect gameplay.",
+			"default": 1764,
+			"min": 1,
+			"max": 5000
+		},
+		"block-id": {
+			"type": "int",
+			"name": "Block object for tiles and plates",
+			"description": "0 = auto (uses the most common block in your selection so the deco matches your art). Or force an ID, e.g. 1 for the classic block.",
+			"default": 0,
+			"min": 0,
+			"max": 5000
+		},
+		"base-channel": {
+			"type": "int",
+			"name": "First colour channel",
+			"description": "Each decoration uses a handful of consecutive colour channels starting here. Pick a range your level does not already use.",
+			"default": 900,
+			"min": 1,
+			"max": 980
+		},
+		"max-objects": {
+			"type": "int",
+			"name": "Max objects per decoration",
+			"description": "Safety cap so a huge selection cannot flood the level.",
+			"default": 6000,
+			"min": 200,
+			"max": 40000
+		},
+		"solid-only": {
+			"type": "bool",
+			"name": "Only decorate solid blocks and slopes",
+			"description": "Ignore spikes, orbs, portals and other objects in the selection.",
+			"default": true
+		}
+	}
+}
